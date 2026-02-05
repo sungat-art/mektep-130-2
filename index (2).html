@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Зерде: Шұғаның белгісі – Білім бәйгесі</title>
+    <style>
+        body {
+            background-color: #2c1810; /* Көне ағаш түсі */
+            color: #f4e4bc; /* Көне қағаз түсі */
+            font-family: "Times New Roman", serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .studia-ayasy {
+            width: 85%;
+            max-width: 900px;
+            background: radial-gradient(circle, #4a2c2a 0%, #1a0f0e 100%);
+            border: 10px double #d4af37; /* Алтын түстес жиек */
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5em;
+            color: #d4af37;
+            text-shadow: 2px 2px #000;
+            margin-bottom: 5px;
+        }
+        .bas-soz {
+            font-style: italic;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #d4af37;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        .surak-uyasy {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid #5d4037;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            min-height: 120px;
+            font-size: 1.5em;
+        }
+        .zhauap-tory {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .tuyrme {
+            background: linear-gradient(to bottom, #8d6e63, #4e342e);
+            border: 2px solid #d4af37;
+            color: #f4e4bc;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 8px;
+        }
+        .tuyrme:hover {
+            background: #d4af37;
+            color: #2c1810;
+        }
+        #natishe {
+            margin-top: 25px;
+            font-weight: bold;
+            font-size: 1.3em;
+            height: 30px;
+        }
+        #upay-sany {
+            font-size: 1.4em;
+            color: #d4af37;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="studia-ayasy">
+    <h1>«ЗЕРДЕ» БІЛІМ БӘЙГЕСІ</h1>
+    <div class="bas-soz">Бейімбет Майлиннің «Шұғаның белгісі» хикаяты бойынша</div>
+
+    <div id="oiyn-alany">
+        <div class="surak-uyasy" id="surak">
+            Сайысқа қош келдіңіз, білімді жас! Алғашқы сұрақ дайындалуда...
+        </div>
+
+        <div class="zhauap-tory" id="nuskalar">
+            </div>
+
+        <div id="natishe"></div>
+        <div id="upay-sany">Жиналған олжа: 0 ұпай</div>
+    </div>
+</div>
+
+<script>
+    const tapsyrmalar = [
+        {
+            s: "Хикаяттағы Шұға мен Әбдірахманның махаббатына басты кедергі болған кім?",
+            n: ["Есімбек болыс", "Қасымжан", "Абрахманның әкесі", "Айтбай"],
+            d: 0
+        },
+        {
+            s: "Әбдірахманның ел ішінде «оқыған азамат» ретінде ұстанған бағыты қандай?",
+            n: ["Саудагерлік", "Ағартушылық", "Болыстық", "Дін жолы"],
+            d: 1
+        },
+        {
+            s: "Шұғаның ақтық демі таусылар алдында жазған хаты кімнің қолына тиді?",
+            n: ["Әкесіне", "Болысқа", "Әбдірахманға", "Қасымжанға"],
+            d: 2
+        },
+        {
+            s: "«Шұғаның белгісі» деп халық арасында нені атап кеткен?",
+            n: ["Оның орамалын", "Таудағы жазуды", "Зират басындағы үйіндіні", "Ескі құдықты"],
+            d: 2
+        },
+        {
+            s: "Шығармадағы оқиғаны баяндаушы жолаушы кіммен бірге келе жатады?",
+            n: ["Мұғаліммен", "Қасымжанмен", "Шұғаның ағасымен", "Әбдірахманмен"],
+            d: 1
+        }
+    ];
+
+    let kazyndyk_surak = 0;
+    let upat_kozy = 0;
+
+    function surakty_korsetu() {
+        const s_orny = document.getElementById('surak');
+        const n_orny = document.getElementById('nuskalar');
+        const n_belgi = document.getElementById('natishe');
+
+        n_belgi.innerText = "";
+        s_orny.innerText = tapsyrmalar[kazyndyk_surak].s;
+        n_orny.innerHTML = "";
+
+        tapsyrmalar[kazyndyk_surak].n.forEach((nuska, ret) => {
+            const batyrma = document.createElement('button');
+            batyrma.className = 'tuyrme';
+            batyrma.innerText = nuska;
+            batyrma.onclick = () => tekseru(ret);
+            n_orny.appendChild(batyrma);
+        });
+    }
+
+    function tekseru(tangdau) {
+        const n_belgi = document.getElementById('natishe');
+        if(tangdau === tapsyrmalar[kazyndyk_surak].d) {
+            upat_kozy += 20;
+            n_belgi.style.color = "#d4af37";
+            n_belgi.innerText = "Бәрекелді! Дұрыс таптыңыз.";
+        } else {
+            n_belgi.style.color = "#ff4d4d";
+            n_belgi.innerText = "Өкінішті, қателестіңіз...";
+        }
+
+        document.getElementById('upay-sany').innerText = `Жиналған олжа: ${upat_kozy} ұпай`;
+        
+        kazyndyk_surak++;
+        if(kazyndyk_surak < tapsyrmalar.length) {
+            setTimeout(surakty_korsetu, 1500);
+        } else {
+            setTimeout(ayaktalu, 1500);
+        }
+    }
+
+    function ayaktalu() {
+        const alany = document.getElementById('oiyn-alany');
+        let baga = upat_kozy >= 80 ? "Сіз - нағыз зерделі жансыз!" : "Тағы бір мәрте оқып шығу керек.";
+        alany.innerHTML = `<h2>Бәйге аяқталды!</h2>
+                         <p style="font-size: 1.5em;">Сіздің олжаңыз: ${upat_kozy} ұпай.</p>
+                         <p>${baga}</p>
+                         <button class="tuyrme" onclick="location.reload()">Қайта бастау</button>`;
+    }
+
+    surakty_korsetu();
+</script>
+
+</body>
+</html>
